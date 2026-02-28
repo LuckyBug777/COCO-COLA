@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coca-Cola® — Liquid Magic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ═══════════════════════════════════════════
+       CSS CUSTOM PROPERTIES — DARK CINEMATIC
+       ═══════════════════════════════════════════ */
+    :root {
+      --bg-primary: #0A0A0C;
+      --bg-secondary: #101014;
+      --bg-tertiary: #161619;
+      --bg-card: rgba(255,255,255,0.03);
+      --bg-glass: rgba(255,255,255,0.04);
+      --border-glass: rgba(255,255,255,0.06);
+      --crimson: #D4001A;
+      --crimson-dark: #8B0012;
+      --crimson-glow: rgba(212,0,26,0.15);
+      --crimson-soft: rgba(212,0,26,0.08);
+      --gold: #C9A84C;
+      --gold-soft: rgba(201,168,76,0.12);
+      --white: #FFFFFF;
+      --white-90: rgba(255,255,255,0.90);
+      --white-70: rgba(255,255,255,0.70);
+      --white-50: rgba(255,255,255,0.50);
+      --white-30: rgba(255,255,255,0.30);
+      --white-15: rgba(255,255,255,0.15);
+      --white-08: rgba(255,255,255,0.08);
+      --white-04: rgba(255,255,255,0.04);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'Space Grotesk', monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ═══════════════════════════════════════════
+       RESET & GLOBAL
+       ═══════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--crimson) var(--bg-primary); }
+    html::-webkit-scrollbar { width: 6px; }
+    html::-webkit-scrollbar-track { background: var(--bg-primary); }
+    html::-webkit-scrollbar-thumb { background: var(--crimson-dark); border-radius: 3px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      cursor: none;
+    }
+
+    ::selection {
+      background: var(--crimson);
+      color: var(--white);
+    }
+
+    /* ═══════════════════════════════════════════
+       PRELOADER — CINEMATIC FADE
+       ═══════════════════════════════════════════ */
+    .preloader {
+      position: fixed; inset: 0;
+      background: var(--bg-primary);
+      z-index: 100000;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 40px;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+    .preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-text {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white-50);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+    .preloader-line {
+      width: 120px; height: 1px;
+      background: var(--white-15);
+      position: relative; overflow: hidden;
+    }
+    .preloader-line::after {
+      content: '';
+      position: absolute; left: -100%; top: 0;
+      width: 100%; height: 100%;
+      background: var(--crimson);
+      animation: preloaderSlide 1.5s ease-in-out infinite;
+    }
+    @keyframes preloaderSlide {
+      0% { left: -100%; }
+      50% { left: 0; }
+      100% { left: 100%; }
+    }
+
+    /* ═══════════════════════════════════════════
+       CUSTOM CURSOR
+       ═══════════════════════════════════════════ */
+    .cursor {
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 99999;
+      mix-blend-mode: difference;
+    }
+    .cursor-dot {
+      width: 6px; height: 6px;
+      background: var(--white);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      width: 44px; height: 44px;
+      border: 1.5px solid var(--white-30);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99998;
+      transition: width 0.4s var(--ease-out-expo), height 0.4s var(--ease-out-expo),
+                  border-color 0.3s ease, background 0.3s ease;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring.expand {
+      width: 80px; height: 80px;
+      border-color: var(--crimson);
+      background: rgba(212,0,26,0.06);
+    }
+    .cursor-label {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0;
+      transform: translate(-50%, 30px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+    }
+    .cursor-label.visible {
+      opacity: 1;
+      transform: translate(-50%, 24px);
+    }
+
+    /* ═══════════════════════════════════════════
+       NOISE TEXTURE OVERLAY
+       ═══════════════════════════════════════════ */
+    .noise-overlay {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* ═══════════════════════════════════════════
+       WEBGL FLUID CANVAS
+       ═══════════════════════════════════════════ */
+    #fluid-canvas {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       HEADER — MINIMAL FLOATING NAV
+       ═══════════════════════════════════════════ */
+    .header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      z-index: 1000;
+      padding: 28px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.6s var(--ease-out-expo);
+    }
+    .header.scrolled {
+      padding: 16px 48px;
+      background: rgba(10,10,12,0.85);
+      backdrop-filter: blur(40px) saturate(1.8);
+      -webkit-backdrop-filter: blur(40px) saturate(1.8);
+      border-bottom: 1px solid var(--white-04);
+    }
+
+    .logo-mark {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .logo-icon::after {
+      content: '';
+      position: absolute;
+      width: 18px; height: 2px;
+      background: white;
+      border-radius: 1px;
+      transform: rotate(-30deg);
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+    .logo-text span { color: var(--white-30); font-weight: 400; }
+
+    .nav-links {
+      display: flex; gap: 6px; align-items: center;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 100px;
+      padding: 5px;
+      backdrop-filter: blur(20px);
+    }
+    .nav-links a {
+      color: var(--white-50);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      transition: all 0.35s var(--ease-out-expo);
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--white);
+      background: var(--white-08);
+    }
+    .nav-links a.active { background: var(--crimson); color: white; }
+
+    .header-actions {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .header-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--white-08);
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      color: var(--white-50);
+      display: flex; align-items: center; justify-content: center;
+      cursor: none;
+      font-size: 0.9rem;
+      transition: all 0.35s ease;
+    }
+    .header-btn:hover {
+      border-color: var(--white-15);
+      color: var(--white);
+      background: var(--white-08);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column; gap: 6px;
+      background: none; border: none;
+      cursor: none; padding: 8px;
+    }
+    .menu-toggle span {
+      width: 22px; height: 1.5px;
+      background: var(--white-70);
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO — CINEMATIC DARK COMPOSITION
+       ═══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    /* Cinematic spotlight gradients */
+    .hero-spotlight {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-spotlight .spot-1 {
+      position: absolute;
+      width: 900px; height: 900px;
+      top: -20%; right: -10%;
+      background: radial-gradient(circle, rgba(212,0,26,0.10) 0%, transparent 65%);
+      animation: spotDrift1 12s ease-in-out infinite alternate;
+    }
+    .hero-spotlight .spot-2 {
+      position: absolute;
+      width: 700px; height: 700px;
+      bottom: -15%; left: -5%;
+      background: radial-gradient(circle, rgba(212,0,26,0.06) 0%, transparent 65%);
+      animation: spotDrift2 15s ease-in-out infinite alternate;
+    }
+    .hero-spotlight .spot-3 {
+      position: absolute;
+      width: 500px; height: 500px;
+      top: 30%; left: 40%;
+      background: radial-gradient(circle, rgba(255,255,255,0.015) 0%, transparent 70%);
+      animation: spotDrift3 10s ease-in-out infinite alternate;
+    }
+    @keyframes spotDrift1 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-40px, 30px) scale(1.1); } }
+    @keyframes spotDrift2 { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px, -20px) scale(1.05); } }
+    @keyframes spotDrift3 { 0% { transform: translate(0,0); } 100% { transform: translate(-20px, 15px); } }
+
+    /* Grid lines */
+    .hero-grid {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+    }
+    .hero-grid .v-line {
+      position: absolute; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--white) 30%, var(--white) 70%, transparent);
+    }
+    .hero-grid .v-line:nth-child(1) { left: 20%; }
+    .hero-grid .v-line:nth-child(2) { left: 40%; }
+    .hero-grid .v-line:nth-child(3) { left: 60%; }
+    .hero-grid .v-line:nth-child(4) { left: 80%; }
+
+    .hero-inner {
+      position: relative; z-index: 5;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      align-items: center;
+      padding: 0 80px;
+    }
+
+    /* Left — Typography */
+    .hero-copy {
+      padding-right: 40px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 14px;
+      opacity: 0; transform: translateY(20px);
+      animation: heroFadeIn 1s 0.6s var(--ease-out-expo) forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--crimson);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 9vw, 9rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -3px;
+      color: var(--white);
+      margin-bottom: 32px;
+      opacity: 0; transform: translateY(60px);
+      animation: heroFadeIn 1.2s 0.9s var(--ease-out-expo) forwards;
+    }
+    .hero-title .line { display: block; overflow: hidden; }
+    .hero-title .accent {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--white-30);
+      transition: all 0.6s ease;
+    }
+    .hero-title:hover .accent {
+      color: var(--white);
+      -webkit-text-stroke: 0;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--white-50);
+      max-width: 420px;
+      margin-bottom: 48px;
+      opacity: 0; transform: translateY(30px);
+      animation: heroFadeIn 1s 1.3s var(--ease-out-expo) forwards;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 32px;
+      opacity: 0; transform: translateY(30px);
+      animation: heroFadeIn 1s 1.6s var(--ease-out-expo) forwards;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 18px 42px;
+      background: var(--white);
+      color: var(--bg-primary);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 100px;
+      border: none;
+      cursor: none;
+      position: relative; overflow: hidden;
+      transition: all 0.5s var(--ease-out-expo);
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--crimson);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+    .btn-primary:hover::before { transform: scaleX(1); transform-origin: left; }
+    .btn-primary:hover { color: var(--white); box-shadow: 0 20px 60px rgba(212,0,26,0.3); }
+    .btn-primary span, .btn-primary i { position: relative; z-index: 1; }
+    .btn-primary i { transition: transform 0.3s ease; }
+    .btn-primary:hover i { transform: translateX(4px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--white-50);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: none;
+      transition: color 0.3s ease;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost .play-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--white-15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      transition: all 0.35s ease;
+    }
+    .btn-ghost:hover .play-icon {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    /* Right — Bottle Visual */
+    .hero-visual {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      height: 100vh;
+    }
+
+    .bottle-scene {
+      position: relative;
+      width: 380px; height: 620px;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(40px) scale(0.95);
+      animation: heroFadeIn 1.4s 1.0s var(--ease-out-expo) forwards;
+    }
+
+    /* CSS 3D Bottle */
+    .bottle-3d {
+      position: relative;
+      width: 140px;
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.6)) drop-shadow(0 0 120px rgba(212,0,26,0.15));
+      animation: bottleFloat 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    @keyframes bottleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-12px) rotate(0.5deg); }
+      50% { transform: translateY(-20px) rotate(0deg); }
+      75% { transform: translateY(-8px) rotate(-0.5deg); }
+    }
+
+    /* Bottle body segments */
+    .bottle-cap {
+      width: 28px; height: 14px;
+      background: linear-gradient(to bottom, #666, #444);
+      border-radius: 4px 4px 0 0;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.2);
+    }
+    .bottle-cap::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+      width: 32px; height: 4px;
+      background: linear-gradient(to bottom, #555, #333);
+      border-radius: 0 0 2px 2px;
+    }
+    .bottle-neck {
+      width: 24px; height: 50px;
+      margin: 0 auto;
+      background: linear-gradient(135deg,
+        rgba(120,60,40,0.85) 0%,
+        rgba(80,30,15,0.9) 30%,
+        rgba(60,20,10,0.95) 50%,
+        rgba(80,35,18,0.9) 70%,
+        rgba(100,50,30,0.85) 100%
+      );
+      position: relative;
+    }
+    .bottle-neck::after {
+      content: '';
+      position: absolute; top: 0; left: 2px;
+      width: 6px; height: 100%;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(255,255,255,0.05));
+      border-radius: 4px;
+    }
+    .bottle-shoulder {
+      width: 24px; height: 40px;
+      margin: 0 auto;
+      background: linear-gradient(135deg,
+        rgba(100,45,25,0.9) 0%,
+        rgba(70,25,10,0.95) 50%,
+        rgba(90,40,20,0.9) 100%
+      );
+      clip-path: polygon(0% 0%, 100% 0%, 130% 100%, -30% 100%);
+      position: relative;
+    }
+    .bottle-body-main {
+      width: 110px; height: 260px;
+      margin: 0 auto;
+      background: linear-gradient(135deg,
+        rgba(130,50,30,0.8) 0%,
+        rgba(90,25,10,0.92) 20%,
+        rgba(60,12,5,0.97) 45%,
+        rgba(80,20,8,0.95) 60%,
+        rgba(110,45,25,0.88) 80%,
+        rgba(140,60,35,0.8) 100%
+      );
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset -15px 0 30px rgba(0,0,0,0.4),
+        inset 15px 0 25px rgba(255,255,255,0.06),
+        inset 0 -20px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Glass highlight reflections */
+    .bottle-body-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 8px;
+      width: 16px; height: 100%;
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0.2),
+        rgba(255,255,255,0.08) 30%,
+        rgba(255,255,255,0.12) 60%,
+        rgba(255,255,255,0.05)
+      );
+      border-radius: 10px;
+    }
+    .bottle-body-main::after {
+      content: '';
+      position: absolute;
+      top: 10%; right: 12px;
+      width: 4px; height: 50%;
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.02)
+      );
+      border-radius: 4px;
+    }
+
+    /* Label */
+    .bottle-label {
+      position: absolute;
+      top: 25%; left: 50%; transform: translateX(-50%);
+      width: 90px; height: 80px;
+      background: linear-gradient(180deg, rgba(212,0,26,0.95), rgba(139,0,18,0.95));
+      border-radius: 4px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      box-shadow: 0 2px 15px rgba(212,0,26,0.3);
+      overflow: hidden;
+    }
+    .bottle-label::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent 60%);
+    }
+    .bottle-label-text {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      letter-spacing: 1px;
+      line-height: 1.3;
+      position: relative; z-index: 1;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .bottle-label-text .script {
+      font-style: italic;
+      font-size: 1rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Liquid inside */
+    .bottle-liquid {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 55%;
+      background: linear-gradient(to top,
+        rgba(40,8,2,0.9),
+        rgba(60,15,5,0.7) 40%,
+        rgba(80,20,10,0.4)
+      );
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* Condensation drops on bottle */
+    .condensation-drops {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+    .c-drop {
+      position: absolute;
+      background: radial-gradient(circle at 35% 30%,
+        rgba(255,255,255,0.6),
+        rgba(255,255,255,0.15) 60%,
+        transparent
+      );
+      border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+    .c-drop.trail {
+      border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0.3),
+        rgba(255,255,255,0.05)
+      );
+    }
+
+    .bottle-base {
+      width: 100px; height: 16px;
+      margin: 0 auto;
+      background: linear-gradient(135deg,
+        rgba(100,40,20,0.85) 0%,
+        rgba(50,15,5,0.95) 50%,
+        rgba(90,35,18,0.85) 100%
+      );
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    /* Bottle glow beneath */
+    .bottle-glow {
+      position: absolute;
+      bottom: -30px; left: 50%; transform: translateX(-50%);
+      width: 250px; height: 80px;
+      background: radial-gradient(ellipse, rgba(212,0,26,0.12) 0%, transparent 70%);
+      filter: blur(10px);
+      animation: bottleFloat 6s ease-in-out infinite reverse;
+    }
+
+    /* Floating frost particles */
+    .frost-particles {
+      position: absolute; inset: -60px;
+      pointer-events: none;
+    }
+    .frost-p {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      animation: frostDrift linear infinite;
+    }
+    @keyframes frostDrift {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-120px) translateX(30px) scale(0); opacity: 0; }
+    }
+
+    @keyframes heroFadeIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Hero scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px; left: 50%; transform: translateX(-50%);
+      z-index: 10;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 10px;
+      opacity: 0;
+      animation: heroFadeIn 1s 2.2s var(--ease-out-expo) forwards;
+    }
+    .scroll-indicator span {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--white-30);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: var(--white-08);
+      position: relative; overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute; top: -100%; left: 0;
+      width: 100%; height: 50%;
+      background: var(--crimson);
+      animation: scrollLineMove 2s ease-in-out infinite;
+    }
+    @keyframes scrollLineMove {
+      0% { top: -50%; } 100% { top: 100%; }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION — SHARED STYLES
+       ═══════════════════════════════════════════ */
+    .section-pad { padding: 160px 80px; position: relative; }
+
+    .tag-line {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .tag-line::before {
+      content: ''; width: 24px; height: 1px; background: var(--crimson);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    .sec-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--white-50);
+      max-width: 480px;
+    }
+
+    /* ═══════════════════════════════════════════
+       PRODUCT SHOWCASE — GLASSMORPHISM CARDS
+       ═══════════════════════════════════════════ */
+    .showcase {
+      background: var(--bg-secondary);
+      overflow: hidden;
+    }
+    .showcase-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .showcase-header {
+      text-align: center;
+      margin-bottom: 100px;
+    }
+    .showcase-header .tag-line { justify-content: center; }
+    .showcase-header .tag-line::before { display: none; }
+    .showcase-header .sec-desc { margin: 0 auto; }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .glass-card {
+      position: relative;
+      padding: 48px 28px 40px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      text-align: center;
+      cursor: none;
+      transition: all 0.6s var(--ease-out-expo);
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--white-15), transparent);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .glass-card:hover::before { opacity: 1; }
+    .glass-card:hover {
+      transform: translateY(-12px);
+      border-color: var(--white-15);
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4), 0 0 60px var(--crimson-soft);
+    }
+
+    .card-glow {
+      position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+    .glass-card:hover .card-glow { opacity: 1; }
+
+    .card-number {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--white-15);
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+      position: relative; z-index: 1;
+    }
+
+    /* Mini bottle in card */
+    .card-bottle {
+      width: 44px; height: 130px;
+      margin: 0 auto 24px;
+      position: relative; z-index: 1;
+      transition: transform 0.6s var(--ease-spring);
+    }
+    .glass-card:hover .card-bottle { transform: translateY(-8px) scale(1.06); }
+    .card-bottle-body {
+      width: 44px; height: 110px;
+      border-radius: 6px 6px 14px 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset -6px 0 15px rgba(0,0,0,0.3), inset 4px 0 10px rgba(255,255,255,0.05);
+    }
+    .card-bottle-body::before {
+      content: '';
+      position: absolute; top: 0; left: 4px;
+      width: 8px; height: 100%;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(255,255,255,0.03));
+      border-radius: 6px;
+    }
+    .card-bottle-neck {
+      width: 16px; height: 20px;
+      margin: 0 auto 0;
+      border-radius: 3px 3px 0 0;
+    }
+
+    .classic-card .card-bottle-body { background: linear-gradient(135deg, #7a1a1a, #4a0808, #6a1515); }
+    .classic-card .card-bottle-neck { background: #5a1010; }
+    .classic-card .card-glow { background: rgba(212,0,26,0.12); }
+
+    .zero-card .card-bottle-body { background: linear-gradient(135deg, #1a1a1a, #0a0a0a, #222); }
+    .zero-card .card-bottle-neck { background: #111; }
+    .zero-card .card-glow { background: rgba(255,255,255,0.04); }
+
+    .diet-card .card-bottle-body { background: linear-gradient(135deg, #777, #999, #888); }
+    .diet-card .card-bottle-neck { background: #888; }
+    .diet-card .card-glow { background: rgba(192,192,192,0.08); }
+
+    .cherry-card .card-bottle-body { background: linear-gradient(135deg, #550018, #880022, #660016); }
+    .cherry-card .card-bottle-neck { background: #660016; }
+    .cherry-card .card-glow { background: rgba(180,0,40,0.1); }
+
+    .card-mini-label {
+      position: absolute;
+      top: 35%; left: 50%; transform: translateX(-50%);
+      width: 34px; height: 28px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-mini-label span {
+      font-family: var(--font-display);
+      font-size: 0.3rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      position: relative; z-index: 1;
+    }
+    .card-sub {
+      font-size: 0.7rem;
+      color: var(--white-30);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      position: relative; z-index: 1;
+    }
+    .card-price {
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--crimson);
+      font-weight: 600;
+      position: relative; z-index: 1;
+      opacity: 0; transform: translateY(10px);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+    .glass-card:hover .card-price { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════════════════
+       EXPERIENCE / HERITAGE — SPLIT LAYOUT
+       ═══════════════════════════════════════════ */
+    .heritage {
+      background: var(--bg-primary);
+      overflow: hidden;
+    }
+    .heritage-grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .heritage-visual {
+      position: relative;
+      height: 600px;
+    }
+    .heritage-img-frame {
+      width: 100%; height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+      border: 1px solid var(--border-glass);
+    }
+    .heritage-img-inner {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative;
+    }
+    .heritage-year {
+      font-family: var(--font-display);
+      font-size: 12rem;
+      font-weight: 900;
+      color: var(--white-04);
+      line-height: 1;
+      position: absolute;
+    }
+    .heritage-icon-big {
+      font-size: 6rem;
+      opacity: 0.15;
+      position: relative; z-index: 1;
+      animation: bottleFloat 8s ease-in-out infinite;
+    }
+    .heritage-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--bg-primary), transparent 40%);
+    }
+    .heritage-badge {
+      position: absolute;
+      bottom: 30px; left: 30px;
+      padding: 12px 20px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      display: flex; align-items: center; gap: 12px;
+      z-index: 2;
+    }
+    .heritage-badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .heritage-badge span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white-70);
+    }
+
+    .heritage-content .sec-desc { margin-bottom: 48px; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .stat-block {
+      padding: 24px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      transition: all 0.4s ease;
+    }
+    .stat-block:hover {
+      border-color: var(--white-15);
+      background: var(--white-04);
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-value span { color: var(--crimson); }
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white-30);
+    }
+
+    .heritage-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: none;
+      transition: gap 0.3s ease;
+    }
+    .heritage-link:hover { gap: 16px; }
+    .heritage-link i { color: var(--crimson); transition: transform 0.3s ease; }
+    .heritage-link:hover i { transform: translateX(4px); }
+
+    /* ═══════════════════════════════════════════
+       SHARE A COKE — INTERACTIVE CARDS
+       ═══════════════════════════════════════════ */
+    .share-coke {
+      background: var(--bg-secondary);
+      overflow: hidden;
+    }
+    .share-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .share-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 80px;
+    }
+
+    .share-gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 20px;
+    }
+    .s-card {
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      cursor: none;
+      transition: all 0.6s var(--ease-out-expo);
+    }
+    .s-card:hover { transform: scale(1.02); z-index: 2; }
+    .s-card:nth-child(1) { grid-column: span 5; }
+    .s-card:nth-child(2) { grid-column: span 3; }
+    .s-card:nth-child(3) { grid-column: span 4; }
+    .s-card:nth-child(4) { grid-column: span 4; }
+    .s-card:nth-child(5) { grid-column: span 4; }
+    .s-card:nth-child(6) { grid-column: span 4; }
+
+    .s-card-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: flex-end;
+      padding: 28px;
+      position: relative;
+    }
+    .s-card:nth-child(1) .s-card-inner { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+    .s-card:nth-child(2) .s-card-inner { background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 100%); }
+    .s-card:nth-child(3) .s-card-inner { background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%); }
+    .s-card:nth-child(4) .s-card-inner { background: linear-gradient(135deg, #2d132c 0%, #1a0a19 100%); }
+    .s-card:nth-child(5) .s-card-inner { background: linear-gradient(135deg, #1a3a1c 0%, #0d1b0e 100%); }
+    .s-card:nth-child(6) .s-card-inner { background: linear-gradient(135deg, #1e1e2e 0%, #0e0e1a 100%); }
+
+    .s-card-emoji {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.5rem;
+      transition: all 0.5s var(--ease-spring);
+      filter: grayscale(0.2);
+    }
+    .s-card:hover .s-card-emoji {
+      transform: translate(-50%, -60%) scale(1.2);
+      filter: grayscale(0);
+    }
+
+    .s-card-info {
+      position: relative; z-index: 2;
+      opacity: 0; transform: translateY(16px);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+    .s-card:hover .s-card-info { opacity: 1; transform: translateY(0); }
+    .s-card-info h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .s-card-info p {
+      font-size: 0.72rem;
+      color: var(--white-50);
+    }
+
+    /* ═══════════════════════════════════════════
+       SUSTAINABILITY
+       ═══════════════════════════════════════════ */
+    .sustainability {
+      background: var(--bg-primary);
+      overflow: hidden;
+    }
+    .sustain-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .sustain-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+    .sustain-content .tag-line { color: #4ADE80; }
+    .sustain-content .tag-line::before { background: #4ADE80; }
+
+    .sustain-metrics {
+      display: grid; gap: 16px;
+      margin-top: 48px;
+    }
+    .metric {
+      display: flex; align-items: center; gap: 20px;
+      padding: 20px 24px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      cursor: none;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+    .metric:hover {
+      border-color: rgba(74,222,128,0.15);
+      background: rgba(74,222,128,0.04);
+      transform: translateX(8px);
+    }
+    .metric-icon {
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: rgba(74,222,128,0.08);
+      border: 1px solid rgba(74,222,128,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .metric-text h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .metric-text p {
+      font-size: 0.72rem;
+      color: var(--white-30);
+      line-height: 1.5;
+    }
+
+    .sustain-visual {
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      height: 500px;
+    }
+    .ring-outer {
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(74,222,128,0.1);
+      display: flex; align-items: center; justify-content: center;
+      animation: ringRotate 25s linear infinite;
+      position: relative;
+    }
+    @keyframes ringRotate { to { transform: rotate(360deg); } }
+    .ring-inner {
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 1px solid rgba(74,222,128,0.06);
+      display: flex; align-items: center; justify-content: center;
+      animation: ringRotate 25s linear infinite reverse;
+    }
+    .ring-core {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,222,128,0.1), transparent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    .orbit-dot {
+      position: absolute;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(74,222,128,0.06);
+      border: 1px solid rgba(74,222,128,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      animation: ringRotate 25s linear infinite reverse;
+    }
+    .orbit-dot:nth-child(3) { top: -20px; left: 50%; margin-left: -20px; }
+    .orbit-dot:nth-child(4) { bottom: -20px; left: 50%; margin-left: -20px; }
+    .orbit-dot:nth-child(5) { left: -20px; top: 50%; margin-top: -20px; }
+    .orbit-dot:nth-child(6) { right: -20px; top: 50%; margin-top: -20px; }
+
+    /* ═══════════════════════════════════════════
+       CTA / NEWSLETTER
+       ═══════════════════════════════════════════ */
+    .cta-band {
+      background: var(--bg-tertiary);
+      overflow: hidden;
+      position: relative;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--crimson-soft), transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+    .cta-inner .tag-line { justify-content: center; }
+    .cta-inner .tag-line::before { display: none; }
+    .cta-inner .sec-desc { margin: 0 auto 40px; }
+
+    .cta-form {
+      display: flex; gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .cta-form input {
+      flex: 1;
+      padding: 18px 28px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 100px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      outline: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .cta-form input::placeholder { color: var(--white-30); }
+    .cta-form input:focus {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px var(--crimson-soft);
+    }
+    .cta-form button {
+      padding: 18px 34px;
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: all 0.35s ease;
+    }
+    .cta-form button:hover {
+      background: var(--white);
+      color: var(--bg-primary);
+      box-shadow: 0 10px 40px rgba(255,255,255,0.1);
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER — MINIMAL
+       ═══════════════════════════════════════════ */
+    .footer {
+      padding: 80px 80px 40px;
+      background: var(--bg-primary);
+      border-top: 1px solid var(--white-04);
+    }
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    .footer-brand p {
+      font-size: 0.8rem;
+      color: var(--white-30);
+      line-height: 1.8;
+      margin-top: 16px;
+      max-width: 280px;
+    }
+    .footer-socials {
+      display: flex; gap: 8px;
+      margin-top: 24px;
+    }
+    .footer-socials a {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--white-08);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white-30);
+      text-decoration: none;
+      font-size: 0.85rem;
+      cursor: none;
+      transition: all 0.3s ease;
+    }
+    .footer-socials a:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    .footer-col h5 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white-30);
+      margin-bottom: 22px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--white-30);
+      text-decoration: none;
+      padding: 5px 0;
+      cursor: none;
+      transition: all 0.3s ease;
+    }
+    .footer-col a:hover { color: var(--white); transform: translateX(4px); }
+
+    .footer-bottom {
+      padding-top: 30px;
+      border-top: 1px solid var(--white-04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-size: 0.68rem;
+      color: var(--white-15);
+    }
+    .footer-legal {
+      display: flex; gap: 20px;
+    }
+    .footer-legal a {
+      font-size: 0.68rem;
+      color: var(--white-15);
+      text-decoration: none;
+      cursor: none;
+      transition: color 0.3s ease;
+    }
+    .footer-legal a:hover { color: var(--white-50); }
+
+    /* ═══════════════════════════════════════════
+       SCROLL REVEAL
+       ═══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-l { opacity: 0; transform: translateX(-60px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); }
+    .reveal-l.visible { opacity: 1; transform: translateX(0); }
+    .reveal-r { opacity: 0; transform: translateX(60px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); }
+    .reveal-r.visible { opacity: 1; transform: translateX(0); }
+    .reveal-s { opacity: 0; transform: scale(0.9); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); }
+    .reveal-s.visible { opacity: 1; transform: scale(1); }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════ */
+    @media (max-width: 1200px) {
+      .showcase-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 0 40px; text-align: center; }
+      .hero-copy { padding-right: 0; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { display: none; }
+      .heritage-grid { grid-template-columns: 1fr; }
+      .heritage-visual { height: 400px; }
+      .sustain-layout { grid-template-columns: 1fr; }
+      .share-header { grid-template-columns: 1fr; }
+      .share-gallery { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, 220px); }
+      .s-card:nth-child(1) { grid-column: span 3; }
+      .s-card:nth-child(2) { grid-column: span 3; }
+      .s-card:nth-child(3) { grid-column: span 6; }
+      .s-card:nth-child(4) { grid-column: span 2; }
+      .s-card:nth-child(5) { grid-column: span 2; }
+      .s-card:nth-child(6) { grid-column: span 2; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .section-pad { padding: 100px 40px; }
+    }
+    @media (max-width: 768px) {
+      .header { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+      .section-pad { padding: 80px 20px; }
+      .showcase-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+      .stats-row { grid-template-columns: 1fr; }
+      .share-gallery { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .share-gallery .s-card { grid-column: span 1 !important; height: 200px; }
+      .cta-form { flex-direction: column; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer { padding: 60px 20px 30px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .cursor-dot, .cursor-ring, .cursor-label { display: none !important; }
+      body { cursor: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ PRELOADER ═══ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-text">Coca-Cola</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <!-- ═══ NOISE TEXTURE ═══ -->
+  <div class="noise-overlay"></div>
+
+  <!-- ═══ FLUID CANVAS ═══ -->
+  <canvas id="fluid-canvas"></canvas>
+
+  <!-- ═══ CUSTOM CURSOR ═══ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-label" id="cursorLabel"></div>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="header" id="header">
+    <a href="#" class="logo-mark">
+      <div class="logo-icon"></div>
+      <span class="logo-text">Coca-Cola <span>®</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#showcase" class="active">Products</a>
+      <a href="#heritage">Heritage</a>
+      <a href="#share">Experiences</a>
+      <a href="#sustain">Sustainability</a>
+      <a href="#cta">World of Coke</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="header-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+      <button class="header-btn" aria-label="Cart"><i class="fas fa-shopping-bag"></i></button>
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-spotlight">
+      <div class="spot-1"></div>
+      <div class="spot-2"></div>
+      <div class="spot-3"></div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="v-line"></div>
+      <div class="v-line"></div>
+      <div class="v-line"></div>
+      <div class="v-line"></div>
+    </div>
+
+    <div class="hero-inner">
+      <!-- Left: Copy -->
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Est. 1886 — Atlanta, Georgia</p>
+        <h1 class="hero-title">
+          <span class="line">Liquid</span>
+          <span class="line"><span class="accent">Magic</span></span>
+        </h1>
+        <p class="hero-desc">
+          An elixir of pure sensation. Over a century of crafting the world's most iconic taste — now reimagined for a new generation.
+        </p>
+        <div class="hero-actions">
+          <a href="#showcase" class="btn-primary" data-cursor="Discover">
+            <span>Explore Collection</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#" class="btn-ghost" data-cursor="Watch">
+            <span class="play-icon"><i class="fas fa-play"></i></span>
+            Watch Film
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: 3D Bottle -->
+      <div class="hero-visual">
+        <div class="bottle-scene">
+          <div class="bottle-3d">
+            <div class="bottle-cap"></div>
+            <div class="bottle-neck"></div>
+            <div class="bottle-shoulder"></div>
+            <div class="bottle-body-main">
+              <div class="bottle-label">
+                <div class="bottle-label-text">
+                  Coca-Cola
+                  <span class="script">Classic</span>
+                </div>
+              </div>
+              <div class="bottle-liquid"></div>
+              <div class="condensation-drops" id="condensationDrops"></div>
+            </div>
+            <div class="bottle-base"></div>
+          </div>
+          <div class="bottle-glow"></div>
+          <div class="frost-particles" id="frostParticles"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PRODUCT SHOWCASE ═══════════ -->
+  <section class="showcase section-pad" id="showcase">
+    <div class="showcase-inner">
+      <div class="showcase-header reveal">
+        <p class="tag-line">The Collection</p>
+        <h2 class="sec-title">Choose Your<br/>Refreshment</h2>
+        <p class="sec-desc">Four distinct expressions. Each crafted to perfection, each an icon in its own right.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="glass-card classic-card reveal" style="transition-delay:0.05s" data-cursor="View">
+          <div class="card-glow"></div>
+          <p class="card-number">01</p>
+          <div class="card-bottle">
+            <div class="card-bottle-neck"></div>
+            <div class="card-bottle-body">
+              <div class="card-mini-label"><span>Coca<br>Cola</span></div>
+            </div>
+          </div>
+          <h3 class="card-name">Coca-Cola</h3>
+          <p class="card-sub">Original Taste</p>
+          <p class="card-price">$1.99</p>
+        </div>
+
+        <div class="glass-card zero-card reveal" style="transition-delay:0.15s" data-cursor="View">
+          <div class="card-glow"></div>
+          <p class="card-number">02</p>
+          <div class="card-bottle">
+            <div class="card-bottle-neck"></div>
+            <div class="card-bottle-body">
+              <div class="card-mini-label"><span>Coke<br>Zero</span></div>
+            </div>
+          </div>
+          <h3 class="card-name">Coke Zero</h3>
+          <p class="card-sub">Zero Sugar</p>
+          <p class="card-price">$1.99</p>
+        </div>
+
+        <div class="glass-card diet-card reveal" style="transition-delay:0.25s" data-cursor="View">
+          <div class="card-glow"></div>
+          <p class="card-number">03</p>
+          <div class="card-bottle">
+            <div class="card-bottle-neck"></div>
+            <div class="card-bottle-body">
+              <div class="card-mini-label"><span>Diet<br>Coke</span></div>
+            </div>
+          </div>
+          <h3 class="card-name">Diet Coke</h3>
+          <p class="card-sub">Light &amp; Crisp</p>
+          <p class="card-price">$1.99</p>
+        </div>
+
+        <div class="glass-card cherry-card reveal" style="transition-delay:0.35s" data-cursor="View">
+          <div class="card-glow"></div>
+          <p class="card-number">04</p>
+          <div class="card-bottle">
+            <div class="card-bottle-neck"></div>
+            <div class="card-bottle-body">
+              <div class="card-mini-label"><span>Cherry<br>Coke</span></div>
+            </div>
+          </div>
+          <h3 class="card-name">Cherry Coke</h3>
+          <p class="card-sub">Bold Cherry</p>
+          <p class="card-price">$2.29</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ HERITAGE ═══════════ -->
+  <section class="heritage section-pad" id="heritage">
+    <div class="heritage-grid">
+      <div class="heritage-visual reveal-l">
+        <div class="heritage-img-frame">
+          <div class="heritage-img-inner">
+            <div class="heritage-year">1886</div>
+            <div class="heritage-icon-big">🍾</div>
+          </div>
+          <div class="heritage-img-overlay"></div>
+          <div class="heritage-badge">
+            <div class="heritage-badge-dot"></div>
+            <span>Since 1886</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heritage-content reveal-r">
+        <p class="tag-line">Our Legacy</p>
+        <h2 class="sec-title">A Century of<br/>Liquid Gold</h2>
+        <p class="sec-desc">Born in a small Atlanta pharmacy, Coca-Cola has grown into the world's most recognized brand — a symbol of joy, unity, and timeless refreshment.</p>
+
+        <div class="stats-row">
+          <div class="stat-block">
+            <div class="stat-value">200<span>+</span></div>
+            <div class="stat-label">Countries</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-value">2B<span>+</span></div>
+            <div class="stat-label">Daily Servings</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-value">138<span>yr</span></div>
+            <div class="stat-label">Heritage</div>
+          </div>
+        </div>
+
+        <a href="#" class="heritage-link" data-cursor="Explore">
+          Explore our full timeline <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SHARE A COKE ═══════════ -->
+  <section class="share-coke section-pad" id="share">
+    <div class="share-inner">
+      <div class="share-header">
+        <div class="reveal-l">
+          <p class="tag-line">Share A Coke</p>
+          <h2 class="sec-title">Moments<br/>Worth Sharing</h2>
+        </div>
+        <div class="reveal-r">
+          <p class="sec-desc">Every bottle is a canvas for connection. Find your name, share the joy, create memories that fizz with life.</p>
+        </div>
+      </div>
+
+      <div class="share-gallery">
+        <div class="s-card reveal-s" style="transition-delay:0.05s" data-cursor="View">
+          <div class="s-card-inner">
+            <span class="s-card-emoji">🥂</span>
+            <div class="s-card-info">
+              <h4>Celebrate Together</h4>
+              <p>Toast to the moments that matter</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-card reveal-s" style="transition-delay:0.1s" data-cursor="View">
+          <div class="s-card-inner">
+            <span class="s-card-emoji">❤️</span>
+            <div class="s-card-info">
+              <h4>Share Love</h4>
+              <p>A bottle, a smile, a connection</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-card reveal-s" style="transition-delay:0.15s" data-cursor="View">
+          <div class="s-card-inner">
+            <span class="s-card-emoji">🌍</span>
+            <div class="s-card-info">
+              <h4>Global Unity</h4>
+              <p>One taste, every language</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-card reveal-s" style="transition-delay:0.2s" data-cursor="View">
+          <div class="s-card-inner">
+            <span class="s-card-emoji">🎶</span>
+            <div class="s-card-info">
+              <h4>Sound of Joy</h4>
+              <p>The pop, the fizz, the harmony</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-card reveal-s" style="transition-delay:0.25s" data-cursor="View">
+          <div class="s-card-inner">
+            <span class="s-card-emoji">✨</span>
+            <div class="s-card-info">
+              <h4>Pure Magic</h4>
+              <p>Everyday enchantment</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-card reveal-s" style="transition-delay:0.3s" data-cursor="View">
+          <div class="s-card-inner">
+            <span class="s-card-emoji">🏆</span>
+            <div class="s-card-info">
+              <h4>Be a Champion</h4>
+              <p>Fuel your winning spirit</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SUSTAINABILITY ═══════════ -->
+  <section class="sustainability section-pad" id="sustain">
+    <div class="sustain-inner">
+      <div class="sustain-layout">
+        <div class="sustain-content reveal-l">
+          <p class="tag-line">World Without Waste</p>
+          <h2 class="sec-title">A Greener<br/>Tomorrow</h2>
+          <p class="sec-desc">Our commitment goes beyond refreshment. We're building a circular economy — one bottle at a time.</p>
+
+          <div class="sustain-metrics">
+            <div class="metric">
+              <div class="metric-icon">♻️</div>
+              <div class="metric-text">
+                <h4>100% Recyclable Packaging</h4>
+                <p>Every bottle, every can — designed for circularity</p>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-icon">💧</div>
+              <div class="metric-text">
+                <h4>Water Positive by 2030</h4>
+                <p>Replenishing more water than we use globally</p>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-icon">🌱</div>
+              <div class="metric-text">
+                <h4>Net Zero Carbon by 2040</h4>
+                <p>Across our entire value chain operations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sustain-visual reveal-r">
+          <div class="ring-outer">
+            <div class="ring-inner">
+              <div class="ring-core">🌍</div>
+            </div>
+            <div class="orbit-dot">♻️</div>
+            <div class="orbit-dot">💧</div>
+            <div class="orbit-dot">🌱</div>
+            <div class="orbit-dot">☀️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CTA ═══════════ -->
+  <section class="cta-band section-pad" id="cta">
+    <div class="cta-inner reveal">
+      <p class="tag-line">Stay Connected</p>
+      <h2 class="sec-title">Join the<br/>Inner Circle</h2>
+      <p class="sec-desc">Exclusive drops, untold stories, and surprise experiences — delivered to the few who dare to taste the magic.</p>
+      <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+        <input type="email" placeholder="your@email.com" required/>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo-mark">
+            <div class="logo-icon"></div>
+            <span class="logo-text">Coca-Cola <span>®</span></span>
+          </a>
+          <p>The Coca-Cola Company — the world's largest beverage company, refreshing consumers with over 500 brands in more than 200 countries.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Products</h5>
+          <a href="#">Coca-Cola Original</a>
+          <a href="#">Coke Zero Sugar</a>
+          <a href="#">Diet Coke</a>
+          <a href="#">Cherry Coke</a>
+          <a href="#">Coca-Cola Vanilla</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#">About Us</a>
+          <a href="#">Our History</a>
+          <a href="#">Careers</a>
+          <a href="#">Press Center</a>
+          <a href="#">Investors</a>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <a href="#">Contact Us</a>
+          <a href="#">FAQs</a>
+          <a href="#">Accessibility</a>
+          <a href="#">Store Locator</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 The Coca-Cola Company. All rights reserved. Conceptual design mockup.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT — ALL INTERACTIONS
+       ═══════════════════════════════════════════ -->
+  <script>
+    /* ═══ PRELOADER ═══ */
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('preloader').classList.add('done'), 2200);
+    });
+
+    /* ═══ CUSTOM CURSOR ═══ */
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    const label = document.getElementById('cursorLabel');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = (mx - 3) + 'px';
+      dot.style.top = (my - 3) + 'px';
+      label.style.left = mx + 'px';
+      label.style.top = my + 'px';
+    });
+
+    (function animRing() {
+      rx += (mx - rx) * 0.1;
+      ry += (my - ry) * 0.1;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    // Interactive cursor states
+    document.querySelectorAll('[data-cursor]').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.classList.add('expand');
+        label.textContent = el.dataset.cursor;
+        label.classList.add('visible');
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.classList.remove('expand');
+        label.classList.remove('visible');
+      });
+    });
+    document.querySelectorAll('a, button, .glass-card, .s-card, .metric, .stat-block').forEach(el => {
+      if (!el.dataset.cursor) {
+        el.addEventListener('mouseenter', () => ring.classList.add('expand'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('expand'));
+      }
+    });
+
+    /* ═══ HEADER SCROLL ═══ */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ═══ NAV ACTIVE STATE ═══ */
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ═══ CONDENSATION DROPS ═══ */
+    const dropsContainer = document.getElementById('condensationDrops');
+    const dropPositions = [
+      { x: 15, y: 20, w: 4, h: 5 },
+      { x: 70, y: 35, w: 3, h: 4 },
+      { x: 25, y: 55, w: 5, h: 6 },
+      { x: 80, y: 15, w: 3, h: 3 },
+      { x: 45, y: 70, w: 4, h: 5 },
+      { x: 10, y: 80, w: 3, h: 4 },
+      { x: 60, y: 60, w: 4, h: 4 },
+      { x: 35, y: 40, w: 3, h: 3 },
+      { x: 85, y: 50, w: 2, h: 3 },
+      { x: 50, y: 25, w: 3, h: 4 },
+      // Trail drops
+      { x: 20, y: 45, w: 2, h: 12, trail: true },
+      { x: 75, y: 30, w: 2, h: 15, trail: true },
+      { x: 55, y: 50, w: 2, h: 10, trail: true },
+      { x: 30, y: 65, w: 2, h: 18, trail: true },
+    ];
+    dropPositions.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'c-drop' + (d.trail ? ' trail' : '');
+      el.style.cssText = `left:${d.x}%;top:${d.y}%;width:${d.w}px;height:${d.h}px;`;
+      dropsContainer.appendChild(el);
+    });
+
+    /* ═══ FROST PARTICLES ═══ */
+    const frostContainer = document.getElementById('frostParticles');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'frost-p';
+      p.style.cssText = `
+        left: ${20 + Math.random() * 60}%;
+        top: ${30 + Math.random() * 50}%;
+        width: ${1 + Math.random() * 3}px;
+        height: ${1 + Math.random() * 3}px;
+        animation-duration: ${3 + Math.random() * 5}s;
+        animation-delay: ${Math.random() * 6}s;
+        opacity: ${0.15 + Math.random() * 0.3};
+      `;
+      frostContainer.appendChild(p);
+    }
+
+    /* ═══ SCROLL REVEAL ═══ */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-l, .reveal-r, .reveal-s');
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    /* ═══ PARALLAX ON HERO ═══ */
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      const heroContent = document.querySelector('.hero-copy');
+      const bottleScene = document.querySelector('.bottle-scene');
+      if (sy < window.innerHeight) {
+        const factor = sy / window.innerHeight;
+        if (heroContent) {
+          heroContent.style.transform = `translateY(${sy * 0.25}px)`;
+          heroContent.style.opacity = 1 - factor * 1.2;
+        }
+        if (bottleScene) {
+          bottleScene.style.transform = `translateY(${sy * 0.15}px) scale(${1 - factor * 0.1})`;
+        }
+      }
+    });
+
+    /* ═══ GLASS CARD TILT ═══ */
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const cx = (e.clientX - r.left) / r.width - 0.5;
+        const cy = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-12px) perspective(800px) rotateX(${-cy * 8}deg) rotateY(${cx * 8}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    /* ═══ FLUID WAVE CANVAS (WebGL-inspired) ═══ */
+    const fc = document.getElementById('fluid-canvas');
+    const fctx = fc.getContext('2d');
+    let waveOffset = 0;
+
+    function resizeFluid() {
+      fc.width = window.innerWidth;
+      fc.height = window.innerHeight;
+    }
+    resizeFluid();
+    window.addEventListener('resize', resizeFluid);
+
+    class Wave {
+      constructor(amp, freq, speed, y, color) {
+        this.amp = amp;
+        this.freq = freq;
+        this.speed = speed;
+        this.y = y;
+        this.color = color;
+        this.phase = Math.random() * Math.PI * 2;
+      }
+      draw(t) {
+        fctx.beginPath();
+        fctx.moveTo(0, fc.height);
+        for (let x = 0; x <= fc.width; x += 3) {
+          const y = this.y + Math.sin(x * this.freq + t * this.speed + this.phase) * this.amp
+                          + Math.sin(x * this.freq * 0.5 + t * this.speed * 0.7) * (this.amp * 0.5);
+          fctx.lineTo(x, y);
+        }
+        fctx.lineTo(fc.width, fc.height);
+        fctx.closePath();
+        fctx.fillStyle = this.color;
+        fctx.fill();
+      }
+    }
+
+    const waves = [
+      new Wave(30, 0.003, 0.8, fc.height * 0.75, 'rgba(212, 0, 26, 0.015)'),
+      new Wave(25, 0.004, 1.0, fc.height * 0.78, 'rgba(212, 0, 26, 0.012)'),
+      new Wave(20, 0.005, 1.3, fc.height * 0.82, 'rgba(212, 0, 26, 0.008)'),
+      new Wave(35, 0.002, 0.6, fc.height * 0.85, 'rgba(139, 0, 18, 0.010)'),
+    ];
+
+    let fluidTime = 0;
+    function animateFluid() {
+      fctx.clearRect(0, 0, fc.width, fc.height);
+      waves.forEach(w => {
+        w.y = fc.height * (0.7 + waves.indexOf(w) * 0.04);
+        w.draw(fluidTime);
+      });
+      fluidTime += 0.016;
+      requestAnimationFrame(animateFluid);
+    }
+    animateFluid();
+
+    /* ═══ SMOOTH SCROLL FOR ALL ANCHOR LINKS ═══ */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ═══ HERO TITLE HOVER EFFECT ═══ */
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+      heroTitle.addEventListener('mousemove', e => {
+        const rect = heroTitle.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        heroTitle.style.backgroundImage = `radial-gradient(circle at ${x}% ${y}%, rgba(212,0,26,0.15), transparent 60%)`;
+        heroTitle.style.backgroundClip = 'text';
+        heroTitle.style.webkitBackgroundClip = 'text';
+      });
+    }
+  </script>
+</body>
+</html>
